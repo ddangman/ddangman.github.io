@@ -1,0 +1,887 @@
+---
+title: "Bank Size and Stock-Market Responses to Financial Regulatory Reform"
+author: "Duy Dang"
+date: "2026-12-05"
+output:
+  pdf_document:
+    latex_engine: xelatex
+geometry: margin=1in
+fontsize: 12pt
+mainfont: "Times New Roman"
+linestretch: 1.5
+---
+
+\begin{center}
+San Francisco State University
+
+ECON 731 – Econometric Methods and Applications with Dr. Venoo Kakar
+\end{center}
+
+## Abstract
+
+This paper examines whether bank size influenced stock-market reactions to major U.S. financial regulatory reforms. Following the 2007–2008 financial crisis, the Dodd–Frank Wall Street Reform and Consumer Protection Act expanded federal oversight of financial institutions through enhanced prudential standards, stress testing, risk committees, liquidity requirements, and restrictions on certain banking activities. Subsequent legislative and regulatory actions (including the Financial Choice Act, the Economic Growth, Regulatory Relief, and Consumer Protection Act, and the repeal of the Consumer Financial Protection Bureau’s Arbitration Agreements Rule) attempted to reduce or modify these requirements.
+
+Using an event-study framework, this paper estimates three-day cumulative abnormal returns for publicly traded banks surrounding 26 regulatory announcements on 25 unique days between 2016 and 2018. The analysis combines stock market based measures of investor response with characteristics from Securities and Exchange Commission approved earnings report such as asset size, leverage, book-to-market ratio, loan growth exposure, loan-loss provisions, return on assets, and a bank-risk Z-score. The empirical specification pools the event dates and includes event-date fixed effects, with standard errors clustered by bank and event date.
+
+Preliminary results suggest that banks in the treatment-size category experienced more positive abnormal returns than banks in the control group. Loan-loss provisions are negatively associated with abnormal returns, while several other bank characteristics are not statistically significant. The findings suggest that investors viewed some forms of regulatory relief as value-enhancing, although the magnitude and interpretation of the effect vary across bank characteristics and regulatory events.
+
+## 1 Introduction
+
+The 2007–2008 financial crisis led to a fundamental restructuring of financial regulation in the United States. In response to widespread failures, government rescues, and concerns about systemic risk, Congress enacted the Dodd–Frank Wall Street Reform and Consumer Protection Act on July 21, 2010. Dodd–Frank sought to reduce the probability and severity of future financial crises by strengthening oversight of large financial institutions, creating mechanisms for resolving failing firms, and establishing consumer-protection rules for mortgage lending, credit cards, and other financial products.
+
+The Act also imposed substantial regulatory requirements on banks. These requirements included enhanced prudential standards, stress testing, risk-management systems, liquidity requirements, resolution planning, and restrictions on proprietary trading under the Volcker Rule. The framework was designed around the idea that the failure of a large financial institution could produce losses throughout the financial system. However, critics argued that applying similar regulatory requirements to regional and community banks imposed disproportionate costs on institutions that did not pose the same systemic risk as the largest financial firms. The debate therefore centered on the trade-off between financial stability and the compliance costs associated with intensive regulatory oversight.
+
+This debate became particularly important around the asset thresholds embedded in Dodd–Frank. Banks above \$10 billion in assets faced additional requirements, including risk committees and other forms of enhanced oversight. Banks above \$50 billion were automatically subject to enhanced prudential standards and were treated as systemically important financial institutions under the original framework. These thresholds created incentives for some banks to limit asset growth in order to remain below the regulatory boundaries. Prior research finds evidence that banks adjusted their growth behavior around the \$10 billion and \$50 billion thresholds, suggesting that regulation influenced not only compliance costs but also banks’ operating decisions. This is the treatment group studied by Erkens and Gan.
+
+Beginning in 2016, policymakers introduced a series of legislative and regulatory initiatives designed to roll back or relax parts of Dodd–Frank. These developments included proposals associated with the Financial Choice Act, congressional discussions of financial deregulation, changes to the Volcker Rule, the repeal of the CFPB’s 2017 Arbitration Agreements Rule, and the enactment of the Economic Growth, Regulatory Relief, and Consumer Protection Act in May 2018. The EGRRCPA represented the most significant statutory revision to post-crisis banking regulation since Dodd–Frank. Among other changes, it increased the threshold for enhanced prudential regulation from \$50 billion to \$250 billion, although the application of specific requirements varied across institutions and regulatory categories. This is my proposed treatment group.
+
+These policy changes provide an opportunity to study how investors evaluated the costs and benefits of financial regulation. If investors believed that Dodd–Frank imposed excessive compliance costs or restricted profitable banking activities, announcements of regulatory relief should produce positive abnormal stock returns to banks directly affected. In contrast, if investors valued the information, risk controls, and systemic protections created by Dodd–Frank, deregulation announcements could produce negative or insignificant stock-market reactions relative to banks not affected by changes to regulation.
+
+This paper examines whether bank size influenced investor reactions to these regulatory developments. The central research question is: Did banks in the treatment-size category experience different stock-market reactions from other banks when policymakers announced or implemented financial regulatory reforms?
+
+The analysis follows the event-study approach of Erkens and Gan, who examine 26 regulatory events between April 2016 and May 2018. Two events occured on the same day so only 25 unique days are studied. Erkens and Gan report an average three-day abnormal return of approximately 1.41 percent around deregulation events and find that the reaction was particularly positive for banks with assets between \$10-\$50 billion. Erkens and Gan also report improvements in lending, asset growth, capital strength, and accounting performance among smaller banks following regulatory relief.
+
+This paper differs from Erkens and Gan in several ways. First, it uses the same treatment criteria and then considers other asset sizes as treatment groups for comparison. Second, it modifies some independent variables used. Whether or not the annualized return of the same bank finished 2008 higher than July 2, 2007 was dropped due to difficulty matching banks that no longer want to be associated with their former stock tickers. Bank Z-score is used instead of Erkens and Gan's homebrew measurement of bank's risk. A bank Z-score estimates how many standard deviations below the mean a bank's ROA would have to drop before losses wipe out its equity. This variable was selected from a list of standard measures of bank risk because it seems least correlated with other variables used. Third, it pools the event dates in a panel framework with event-date fixed effects. This specification controls for shocks common to all banks on a particular announcement date while allowing the analysis to compare treated and untreated banks within each event. The one-way clusters are compared to two-way clustering at the unique bank and unique event-date levels (Cameron, Gelbach, & Miller, 2011).
+
+Preliminary estimates indicate that banks in the treatment group experienced a positive three-day CAR relative to other banks. This paper's estimated treatment effect is approximately 0.826 percentage points when CAR is measured as a decimal. Loan-loss provisions are negatively associated with CAR, suggesting that investors reacted less favorably to banks with greater provisions relative to total loans. The remaining financial controls are not statistically significant in the primary specification.
+
+The findings contribute to the broader debate over whether financial regulation creates benefits that outweigh its costs. A positive market reaction to regulatory relief would suggest that investors viewed at least some Dodd–Frank requirements as costly constraints on bank value. However, the results should not be interpreted as evidence that deregulation universally improves welfare. Reduced compliance costs may benefit shareholders while simultaneously increasing risks borne by depositors, taxpayers, or the broader financial system. The appropriate interpretation therefore depends on whether the market reaction reflects improved efficiency, greater risk-taking, or both.
+
+## 2 Review of Literature
+
+**Financial Regulation, Systemic Risk, and Compliance Costs**\
+The literature on Dodd–Frank emphasizes a fundamental trade-off. Stronger regulation can reduce systemic risk by requiring financial institutions to hold more capital, improve risk management, and prepare for potential failure. At the same time, regulation can impose fixed compliance costs and restrict activities that may be profitable under normal market conditions.
+
+Richardson, Schoenholtz, and White (2018) discuss this trade-off in the context of Dodd–Frank and the Volcker Rule. They argue that some post-crisis regulations directly address systemic risk, while other regulations may impose costs that are less clearly related to financial stability. This distinction is important because the effect of regulation may differ across banks. Large, complex financial institutions may create substantial systemic risk, while smaller regional and community banks may bear compliance costs without generating comparable systemic externalities.
+
+The Volcker Rule illustrates this tension. The rule restricted proprietary trading and certain investments in hedge funds and private-equity funds by banking organizations. Supporters argued that the rule reduced the possibility that federally protected institutions would take excessive trading risks. Critics argued that its compliance requirements were costly and that restrictions on market-making could reduce liquidity. These competing predictions make announcements concerning the Volcker Rule useful events for examining investor expectations.
+
+**Regulatory Thresholds and Bank Behavior**\
+Several studies examine how banks respond to regulatory thresholds. Bouwman et al. (2018) find that banks adjusted asset growth around the \$10 billion and \$50 billion thresholds associated with additional Dodd–Frank requirements. This evidence suggests that banks did not treat regulatory rules as neutral administrative requirements. Instead, institutions changed their growth strategies to avoid crossing thresholds that would trigger additional oversight.
+
+The costs associated with these thresholds can be substantial. Banks above \$10 billion faced additional risk-management requirements, while larger banks faced stress testing, enhanced liquidity standards, and other prudential requirements. LaCapra (2014), Sterngold (2015), and Tracy and Turner (2015) estimate that stress testing and related disclosure requirements could impose costs ranging from approximately \$150 million to \$250 million. Hogan and Burns (2019) estimate that Dodd–Frank-related compliance costs increased substantially for banks with more than \$10 billion in assets.
+
+These findings provide an economic rationale for expecting a positive market reaction to regulatory relief. If regulation imposes large fixed costs, then removing or relaxing those requirements should increase the expected profitability of affected banks. The effect should be strongest for institutions close to the regulatory thresholds or for banks that were most likely to be affected by the requirements.
+
+**Stress Testing and Information Disclosure**\
+The literature also emphasizes that regulation may generate benefits for shareholders by reducing information asymmetry. Stress tests and related disclosures provide investors with information about bank capital adequacy and resilience under adverse economic scenarios. Bayazitova and Shivdasani (2012) and Morgan et al. (2014) find that stress-test disclosures are associated with abnormal stock-market reactions, indicating that investors use regulatory information when evaluating financial institutions.
+
+This literature complicates the prediction that deregulation should always produce positive stock returns. Removing stress-testing requirements may lower compliance costs, but it may also reduce the information available to investors. Therefore, the net market reaction depends on whether investors place greater value on reduced regulatory costs or on the information and discipline generated by regulatory oversight.
+
+The same logic applies to resolution planning, liquidity regulation, and risk committees. These requirements may impose costs, but they may also reduce the probability of severe losses and improve transparency. Consequently, the stock-market response to deregulation represents investors’ assessment of both the costs removed and the protections potentially weakened.
+
+**Event-Study Evidence on Dodd–Frank Deregulation**\
+Erkens and Gan provide the primary empirical reference for this paper. They identified 25 unique events dates between April 2016 and May 2018 involving proposed and enacted changes to Dodd–Frank. Their event sample includes legislative proposals, congressional hearings, votes, presidential statements, executive orders, Treasury announcements, and the EGRRCPA. They use three-day abnormal stock returns to measure investors’ immediate valuation of regulatory developments.
+
+Their results indicate that banks experienced an average three-day abnormal return of approximately 1.41 percent and statistically significant at the 1% level pooled across all 25 events. They interpret the positive reaction as evidence that shareholders expected regulatory relief to improve bank operating activities and reduce compliance costs. Their results also indicate that banks with assets between \$10-\$50 billion experienced more favorable reactions, particularly around the EGRRCPA.
+
+The authors also examine post-event bank outcomes. They report improvements in capital strength, accounting performance, external financing, lending activity, and asset growth among smaller banks. These findings suggest that the positive stock-market response may reflect expectations of real changes in bank behavior rather than only temporary investor sentiment.
+
+**Contribution of the Present Study**\
+This paper builds on the event-study evidence of Erkens and Gan by first replicating their definition of the treatment group and then examining alternative treatment groups defined around important regulatory asset thresholds. The analysis uses a pooled panel of bank-event observations with event-date fixed effects. These fixed effects control for shocks common to all banks during a particular announcement while allowing the analysis to estimate whether banks in different asset-size categories experienced different abnormal returns.
+
+The paper incorporates bank-level financial controls, including the book-to-market ratio, leverage, loan exposure, provisions for loan losses, return on assets, lagged return on assets, and the bank Z-score. These variables allow the analysis to examine whether the relationship between regulatory reform and abnormal returns remains after accounting for bank valuation, financial structure, profitability, lending exposure, and risk.
+
+The analysis also attempts to incorporate banks’ stock-market performance during the 2007–2008 financial crisis. A continuous measure based on stock returns between July 2, 2007, and the end of 2008 was considered. However, reconstructing this measure was difficult because bank mergers, restructurings, delistings, and ticker changes created substantial gaps in Yahoo Finance’s historical data. As a result, the continuous crisis-performance measure was not included in the primary analysis. Erkens and Gan address this issue using a crisis-performance indicator and report that investors reacted more positively to deregulation when banks had experienced positive stock performance during the financial crisis. Their estimate for `CrisisReturn` is approximately 0.19 percentage points, with a t-statistic of 1.80. This result is consistent with the interpretation that strong crisis performance may signal effective corporate governance and risk-management systems, making additional regulation less valuable to those banks.
+
+The paper estimates standard errors clustered by both bank and event date. Bank-level clustering accounts for dependence across repeated observations from the same bank. Event-date clustering allows the residuals of different banks exposed to the same regulatory announcement to be correlated. The two-way clustering therefore provides a more conservative assessment of the statistical significance of the relationship between bank size, financial characteristics, and stock-market reactions to regulatory reform.
+
+Erkens and Gan define banks with assets between \$10 billion and \$50 billion as the treatment group. This paper replicates that treatment definition and additionally examines banks with assets between \$50 billion and \$250 billion. The second treatment group is motivated by the Economic Growth, Regulatory Relief, and Consumer Protection Act, which raised the asset threshold for enhanced prudential regulation from \$50 billion to \$250 billion.
+
+In the analysis of banks between \$50 billion and \$250 billion, the estimated treatment coefficient is approximately 0.0048. Because CAR is measured as a decimal, this corresponds to an estimated difference of approximately 0.48 percentage points relative to the reference group. However, the coefficient is not statistically significant. The p-value is approximately 0.30 using bank-clustered standard errors and approximately 0.38 using two-way clustered standard errors. Therefore, the analysis does not provide sufficient evidence that banks between \$50 billion and \$250 billion experienced a statistically different CAR from the reference group across the full set of regulatory events.
+
+By comparison, the positive response associated with the \$10–\$50 billion treatment group is larger and statistically significant. This difference should be interpreted cautiously because the two groups were exposed to different regulatory provisions. Banks between \$10 billion and \$50 billion were affected by requirements such as mandatory risk committees, while banks between \$50 billion and \$250 billion were more directly affected by the EGRRCPA’s increase in the enhanced-prudential-regulation threshold.
+
+Accordingly, the results suggest that the stock-market response to regulatory reform was not uniform across bank-size categories. The evidence is more consistent with a positive response among banks between \$10 billion and \$50 billion than among banks between \$50 billion and \$250 billion. However, because the analysis pools multiple regulatory events, the estimates may conceal variation across the Financial Choice Act, EGRRCPA, Volcker Rule, and CFPB arbitration-related events. Further analysis by event category is therefore necessary before drawing broader conclusions about the effects of financial deregulation.
+
+## 3. Data Sources and Summary
+
+### Data structure and observation unit
+
+This project uses a merged panel of U.S. commercial-bank financial information and financial-market data. The bank-level financial data are derived from the Federal Reserve Bank of New York's *Balance Sheets and Income Statements of Commercial Banks: 1959 to 2025* dataset.\
+<https://www.newyorkfed.org/privacy/termsofuse.html>
+
+The original data come from quarterly FFIEC Call Reports filed by commercial banks. The dataset contains bank identifiers, balance-sheet variables, income-statement variables, bank characteristics, and bank-location information. The Federal Reserve Bank of New York describes the source as containing more than 2.5 million quarterly financial statements for approximately 24,000 banks.
+
+The market data were obtained from Yahoo Finance using the corresponding stock ticker symbols. The `rapidfuzz` Python package, specifically its `process` and `fuzz` modules, was used to match Yahoo Finance company names with bank names in the Call Report data. This matching procedure produced a similarity score between 0 and 100. The analysis focuses on banks with high-confidence matches between Yahoo Finance company names and Call Report bank names. Matches with a fuzzy name-matching score greater than 50 were retained. Lower match scores were only used if it was a unique match. For banks with multiple `ticker`, the highest-confident `match_score` is used given all independent variables exist. These data contain daily stock-price and trading-volume observations. The sample period for the stock-market data is January 1, 2016 through June 30, 2026.
+
+The bank-level financial data are organized at the bank-quarter level, where the observation unit is a bank identified by `id_rssd` observed on a particular reporting date. The stock-market data are organized at the ticker-trading-day level, where the observation unit is a publicly traded security observed on a particular trading day. After matching bank identifiers to stock tickers, the final analysis dataset contains observations for banks and their corresponding publicly traded securities. Adjusted close was used for all calculations requiring stock market prices so splits and dividends are corrected for.
+
+## 4 Model
+
+### Dependent Variable
+
+The next step is to explain how investor reactions are measured. To answer this question, we use an event-study methodology. The outcome variable is the three-day cumulative abnormal return, or $CAR$. The intuition is simple: if a regulatory announcement changes investors’ expectations about a bank’s future profitability or risk, that information should be reflected in the bank’s stock price around the announcement date. For each bank, we compare its observed stock percentage return with the return we would have expected given the overall market’s performance. Our bank prices come from Yahoo Finance, and we use the S&P 500 as the market index. Stock prices trend upward over time (non-stationary) and differ across banks by share price (e.g., a \$200 stock vs. a \$20 stock). Converting prices into percentage returns ($R_{i,t} = \frac{P_{i,t} - P_{i,t-1}}{P_{i,t-1}}$) makes the data stationary and scale-free, so a 1% move means the exact same thing for every bank. It is important to clarify that we do not simply subtract the S&P 500’s average three-day return from the bank’s three-day return. Different banks have different sensitivities to market movements. Therefore, we first estimate each bank’s expected return using a market model.
+
+**Step 1: Estimating Expected Returns**
+
+For bank $i$, we estimate the following OLS regression during a pre-event estimation window:
+
+$$
+R_{i,t}
+=
+\alpha_i
++
+\beta_i R_{SPX,t}
++
+\varepsilon_{i,t}
+$$
+
+Here:
+
+- $R_{i,t}$ is bank $i$'s observed daily adjusted close stock return so splits and dividends are corrected for.
+- $R_{SPX,t}$ is the daily S&P 500 return at close.
+- $\alpha_i$ is the bank’s average return that is unrelated to the market;
+- $\beta_i$ measures the bank’s sensitivity to market movements. How many percentage points bank *i* moves when the S&P 500 moves by 1 percentage point.
+- $\varepsilon_{i,t}$ is the unexplained component of the bank’s return.
+
+In our analysis, the coefficients are estimated using the bank’s historical returns before the regulatory event. For example: our first event date is July 12, 2016 and `estimation_days = 60`, then April 12, 2016 to July 8, 2016 is used since July 10 is a Sunday. July 11, 12, and 13 are added together in 3-day cumulative abnormal return. The estimated expected return for bank $i$ is therefore: $$
+\widehat{R}_{i,t}
+=
+\widehat{\alpha}_i
++
+\widehat{\beta}_i R_{SPX,t}
+$$ The beta coefficient is estimated by OLS: $$
+\widehat{\beta}_i
+=
+\frac{
+\operatorname{Cov}(R_{i,t},R_{SPX,t})
+}{
+\operatorname{Var}(R_{SPX,t})
+}
+$$
+
+We estimate the beta coefficient using the covariance between bank $i$'s returns and the S&P 500 returns during the pre-event estimation window, divided by the variance of the S&P 500 returns over the same period. We calculate the intercept using the average daily return of bank $i$ and the average daily return of the S&P 500 over the same 60-day pre-event estimation window. We then subtract the bank’s estimated market sensitivity multiplied by the average S&P 500 return.
+
+$$
+\widehat{\alpha}_i
+=
+\overline{R}_i
+-
+\widehat{\beta}_i\overline{R}_{SPX}
+$$
+
+Here:\
+- $\overline{R}_i$ is bank $i$'s average daily return during the 60-day estimation window.\
+- $\overline{R}_{SPX}$ is the S&P 500's average daily return during that same window.\
+- $\widehat{\beta}_i$ measures the bank's sensitivity to market returns.
+
+The intercept represents the bank’s estimated return when the S&P 500 return is zero. Thus, it captures the average portion of the bank’s return that is not explained by market movements during the estimation period.
+
+**Step 2: Calculating Abnormal Return**
+
+Once we estimate the expected return, we calculate the bank’s abnormal return: $$
+AR_{i,t}
+=
+R_{i,t}
+-
+\widehat{R}_{i,t}
+$$
+
+The abnormal return is the portion of the bank’s return that cannot be explained by the general movement of the market. For example, if observed stock returns for bank *i* at time *t* increased by 2 percent but the market model predicted a 0.5 percent return, the bank’s abnormal return would be: $$
+AR_{i,t}=0.02-0.005=0.015
+$$ or 1.5 percentage points.
+
+**Step 3: Calculating the Three-Day CAR**
+
+We define the event date as $t=0$. The event window includes the trading day before the announcement, the announcement day, and the trading day after the announcement: $$
+[-1,+1]
+$$ The three-day cumulative abnormal return is: $$
+CAR_{i,[-1,+1]}
+=
+AR_{i,-1}
++
+AR_{i,0}
++
+AR_{i,+1}
+$$
+
+That is, we add the abnormal return on the event date to the abnormal returns from the previous and following trading days. A positive CAR means that the bank performed better than expected, given its normal relationship with the market. A negative CAR means that the bank performed worse than expected. Finally, we use these bank-level CARs as the dependent variable in our panel regression to test whether banks in different asset-size categories responded differently to financial regulatory reform.
+
+The pooled panel model is:
+
+$$
+\begin{aligned}
+CAR_{i,e}
+={}&
+\beta_0
++
+\beta_1 Treatment_{i,e}
++
+\beta_2 BookToMarket_{i,e}
++
+\beta_3 Leverage_{i,e}
+\\
+&+
+\beta_4 Loans_{i,e}
++
+\beta_5 ProvisionRatio_{i,e}
++
+\beta_6 ROA_{i,e}
+\\
+&+
+\beta_7 LaggedROA_{i,e}
++
+\beta_8 ZScore_{i,e}
++
+\gamma_e
++
+u_{i,e}
+\end{aligned}
+$$
+
+### Independent Variables
+
+- $i$ indexes the bank;
+- $e$ indexes the regulatory event;
+- $CAR_{i,e}$ is the bank's three-day cumulative abnormal return;
+- $Treatment_{i,e}$ indicates whether the bank belongs to the relevant asset-size category;\
+  Significant in both \$10-50 billion models (reference paper grouping).\
+  Not significant for \$50-250 billion group (my proposed grouping).
+- $BookToMarket_{i,e}$ is the bank's book-to-market ratio (not significant);\
+  $$
+  BookToMarket_{i,e} = \frac{\text{Book Value of Common Equity}_{i,e}}{\text{Market Value of Equity}_{i,e}}
+  $$
+- $Leverage_{i,e}$ measures the bank's financial market leverage (not significant); $$
+  \text{Market Leverage} = \frac{\text{Book Assets} - \text{Book Equity} + \text{Market Equity}}{\text{Market Equity}}
+  $$
+- $Loans_{i,e}$ measures outstanding loans (not significant);
+- $ProvisionRatio_{i,e}$ measures provisions for loan losses relative to total loans;\
+  Significant in all models. $$
+  \text{Loan-Loss provision ratio} = \frac{\text{Provision for loan losses}}{\text{Total Loans}} \cdot 100
+  $$
+
+Under U.S. GAAP, banks must follow the Current Expected Credit Losses (CECL) standard (ASC 326), which replaced the older "incurred loss" model starting in 2020 so our 2016-2019 study operated under:
+
+1.  **No Prescribed Model**: The Financial Accounting Standards Board (FASB) does not require a single standardized formula. Banks can use their own in-house models—such as discounted cash flow (DCF), loss-rate methods, vintage analysis, or probability-of-default/loss-given-default (PD/LGD) frameworks.
+
+2.  **Mandatory Inputs**: Regardless of the model chosen, banks must estimate expected credit losses over the entire contractual life of the loan, incorporating historical data, current conditions, and "reasonable and supportable" macroeconomic forecasts. Banks must adhere to *Supervisory Guidance on Model Risk Management* (SR 11-7). This requires rigorous independent validation, sensitivity testing, documentation, and back-testing of any in-house credit loss model. External auditors (for public companies) and bank examiners routinely inspect the assumptions behind a bank's provision. If a bank uses an overly optimistic in-house model to artificially boost earnings or smooth income, regulators can force restatements or issue enforcement actions.
+
+- $ROA_{i,e}$ is return on assets (not significant); $$
+  ROA_{i,e} = \frac{\text{Net Income}_{i,e}}{\text{Total Assets}_{i,e}} \cdot 100
+  $$
+- $LaggedROA_{i,e}$ is the bank's lagged return on assets (not significant); $$
+  LaggedROA_{i,e} = \frac{\text{Net Income}_{i,t-1}}{\text{Total Assets}_{i,t-1}} \cdot 100
+  $$
+- $ZScore_{i,e}$ measures the bank's financial stability;\
+  Significant for \$50-250 billion group correcting for bank serial correlation (insignificant when also correcting for event correlation). $$
+  Z_{it} = \frac{\text{ROA}_i+ \left( \frac{\text{Equity}_{it}}{\text{Assets}_{it}} \right)}{\sigma(\text{ROA}_{i,t-7:t})}
+  $$
+- $\gamma_e$ represents event-date fixed effects; $\gamma_e - \bar{\gamma}_e = \gamma_e - \gamma_e = 0$ (because $\gamma _{e}$ is identical for every bank on date $e$, its average on date $e$ is just $\gamma _{e}$ itself).
+- $\beta_0 - \beta_0 = 0$
+- $u_{i,e}$ is the error term.
+
+The event-date fixed effects control for shocks that affect all banks on the same regulatory announcement date. The coefficient $\beta_1$ measures the difference in CAR between treatment and control banks, holding the other bank characteristics and event-date effects constant.
+
+# Empirical Results
+
+## Baseline Estimation: Bank-Clustered Standard Errors
+
+To estimate the model, we apply the within-transformation (time-demeaning) by subtracting the cross-sectional mean across all banks on each `event_date`, thereby absorbing common market-wide shocks on announcement days. We then estimate the regression via OLS on the demeaned data. Because regulatory announcements occur at irregular intervals, standard time-series error structures such as an AR(1) process are poorly suited for this panel. However, we should still correct for persistent regional economic conditions around a given bank *i* which may induce serial correlation in its residuals across events. To account for arbitrary within-bank serial correlation over time, we first compute cluster-robust (sandwich) standard errors clustered at the bank level (`id_rssd`):
+
+$$
+\widehat{\operatorname{Var}}(\hat{\beta})
+=
+(\tilde{X}'\tilde{X})^{-1}
+\left( \sum_{i} \tilde{X}_i' \hat{u}_i \hat{u}_i' \tilde{X}_i \right)
+(\tilde{X}'\tilde{X})^{-1}
+$$
+
+where $\hat{u}_{i}$ is the vector of within-transformed residuals for bank $i$ across all events in which it appears, and $\tilde{X}$ denotes the matrix of event-date-demeaned regressors.
+
+```{r setup, include=FALSE}
+options(width = 120)
+
+# load libraries and data
+library(fixest)
+library(dplyr) 
+
+library(dplyr)
+library(fixest)
+
+bank_panel <- read.csv(
+  "bank_panel_car.csv"
+) %>%
+  rename(
+    provision_ratio =
+      provisions.for.loan.losses.as.a.percentage.of.total.loans
+  ) %>%
+  mutate(
+    event_date = as.Date(event_date),
+    assets_billions = as.numeric(assets_billions)
+  )
+
+analysis_panel <- bank_panel %>%
+  filter(!is.na(CAR_3day)) %>%
+  mutate(
+    Treatment_10_50 =
+      assets_billions >= 10 &
+      assets_billions < 50,
+
+    Treatment_50_250 =
+      assets_billions >= 50 &
+      assets_billions < 250,
+
+    size_group = case_when(
+      assets_billions < 10 ~ "Below_10",
+      assets_billions >= 10 &
+        assets_billions < 50 ~ "Between_10_50",
+      assets_billions >= 50 &
+        assets_billions < 250 ~ "Between_50_250",
+      assets_billions >= 250 ~ "Above_250",
+      TRUE ~ NA_character_
+    )
+  )
+
+analysis_10_50_panel <- analysis_panel %>%
+  filter(
+    complete.cases(
+      CAR_3day,
+      Treatment_10_50,
+      Book.to.Market,
+      leverage,
+      outstanding.loans,
+      provision_ratio,
+      ROA,
+      lagged_ROA,
+      Risk_Z_score
+    )
+  )
+
+pooled_model_10_50 <- feols(
+  CAR_3day ~
+    Treatment_10_50 +
+    Book.to.Market +
+    leverage +
+    outstanding.loans +
+    provision_ratio +
+    ROA +
+    lagged_ROA +
+    Risk_Z_score
+  | event_date,
+  data = analysis_10_50_panel,
+  cluster = ~id_rssd
+)
+```
+
+**One-Way Fixed Effects (Time Fixed Effects) Results**
+
+Because `CAR_3day` is measured in decimal form, the estimated coefficient on `Treatment_10_50` ($\hat{\beta}_1 = 0.008264$) corresponds to:
+
+$$0.008264\times 100=0.8264\%$$
+
+Holding bank fundamentals and event-date fixed effects constant, treated banks—those with assets between \$10 billion and \$50 billion—experienced three-day cumulative abnormal returns approximately 0.83 percentage points higher than control banks (t = 3.78, p = 0.00023). The reference paper reported "3-day CAR in treatment group 1.41% higher than control banks statistically significant at the 1% level pooled across all 25 events".
+
+## Robustness Check: Two-Way Clustered Standard Errors
+
+- **One-way clustering (`~id_rssd`):** Corrects for heteroskedasticity and within-bank serial correlation of errors across event dates for a given bank $i$.
+- **Two-way clustering (`~id_rssd + event_date`):** Corrects for both within-bank serial correlation across event dates for bank $i$ and cross-sectional correlation across banks on the same event date $e$.
+
+Clustering solely by bank assumes that residuals are uncorrelated across different banks on the same announcement date. However, regulatory announcements often affect entire segments of the banking sector simultaneously, creating cross-sectional correlation within each `event_date`. To account for both within-bank serial correlation and cross-sectional correlation on the same event date, we re-estimate the model using two-way cluster-robust standard errors (`cluster = ~id_rssd + event_date`). This approach adds the bank-clustered and event-date-clustered covariance matrices together and subtracts their intersection (each unique bank–event pair) to avoid double-counting.
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+pooled_model_10_50_twocluster <- feols(
+  CAR_3day ~
+    Treatment_10_50 +
+    Book.to.Market +
+    leverage +
+    outstanding.loans +
+    provision_ratio +
+    ROA +
+    lagged_ROA +
+    Risk_Z_score
+  | event_date,
+  data = analysis_10_50_panel,
+  cluster = ~id_rssd + event_date
+)
+```
+
+Accounting for cross-sectional correlation across banks increases the standard error on `Treatment_10_50` from 0.00219 to 0.00269. Nevertheless, the treatment effect remains statistically significant at the 1% level (t = 3.07, p = 0.0053), confirming that the positive abnormal return for mid-sized banks is robust to two-way clustering.
+
+## Comparison Across Asset Tiers:<br>\$50B–\$250B Banks (`Treatment_50_250`)
+
+To test whether investor reactions differed for larger regional banks subject to Systemically Important Financial Institution (SIFI) rules, we repeat the exact same event-date fixed effects specification using `Treatment_50_250` (banks with \$50 billion to \$250 billion in assets) as the treatment indicator across the same sample of 2,918 observations and 25 unique event dates.
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+analysis_50_250_panel <- analysis_panel %>%
+  filter(
+    complete.cases(
+      CAR_3day,
+      Treatment_50_250,
+      Book.to.Market,
+      leverage,
+      outstanding.loans,
+      provision_ratio,
+      ROA,
+      lagged_ROA,
+      Risk_Z_score
+    )
+  )
+
+pooled_model_50_250 <- feols(
+  CAR_3day ~
+    Treatment_50_250 +
+    Book.to.Market +
+    leverage +
+    outstanding.loans +
+    provision_ratio +
+    ROA +
+    lagged_ROA +
+    Risk_Z_score
+  | event_date,
+  data = analysis_50_250_panel,
+  cluster = ~id_rssd
+)
+```
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+pooled_model_50_250_twocluster <- feols(
+  CAR_3day ~
+    Treatment_50_250 +
+    Book.to.Market +
+    leverage +
+    outstanding.loans +
+    provision_ratio +
+    ROA +
+    lagged_ROA +
+    Risk_Z_score
+  | event_date,
+  data = analysis_50_250_panel,
+  cluster = ~id_rssd + event_date
+)
+```
+
+## 5 Results and Discussion
+
+### Smaller Magnitude and Lack of Statistical Significance:
+
+For banks in the \$50B–\$250B group, the estimated coefficient is +0.00480 (roughly +0.48 percentage points)—nearly half the size of the +0.83 percentage point gain observed for the \$10B–\$50B group. The standard errors are more than twice as large (0.00465 under bank clustering and 0.00542 under two-way clustering), yielding p-values above 0.30. We therefore cannot reject the null hypothesis that \$50B–\$250B banks experienced the same average abnormal returns as other banks.
+
+### Consistency of Financial Control Variables:
+
+Across all four models, the loan-loss provision ratio remains negative and statistically significant at the 5% level ($\hat{\beta}_5 = -0.637$, p = 0.025 with bank clustering and p = 0.014 with two-way clustering), indicating that banks setting aside higher reserves for potential credit losses experienced lower abnormal returns regardless of asset tier.
+
+When treatment group is \$50B–\$250B, `Risk_Z_score` is positive and significant under one-way clustering (p = 0.028) but loses significance in two-way clustering once cross-sectional correlation on event dates is accounted for (p = 0.201). The reference paper used their own formula to measure risk level of banks. From a list of commonly used measure of bank risk, I chose the one that sounded least correlated with other features used.
+
+### Economic Interpretation:
+
+The contrast between the two tiers highlights the importance of Dodd-Frank's \$50 billion SIFI threshold. Mid-sized banks just below the cutoff (\$10B–\$50B) saw meaningful positive abnormal returns relative to the rest of the sector, whereas institutions above the \$50B threshold—which faced heightened supervisory scrutiny, stress-testing requirements, and stricter compliance rules—did not experience a statistically distinct market reaction.
+
+## 6 Conclusion and Further Research
+
+This study examines equity market reactions to financial deregulation between 2016 and 2020 across U.S. banking institutions segmented by Dodd-Frank statutory asset thresholds. Using a three-day cumulative abnormal return ($CAR_{3\text{day}}$) event-study framework across major legislative, regulatory, and executive milestones—culminating in the Economic Growth, Regulatory Relief, and Consumer Protection Act (EGRRCPA, S.2155)—we establish two primary contributions to the banking deregulation literature:
+
+1.  Disproportionate Valuation Gains for Mid-Sized Regional Banks: Banks in the \$10B–\$50B asset tier (`Treatment_10_50`) earned statistically significant positive abnormal returns of +0.58% to +0.72% (p \< 0.05) relative to baseline institutions, even after controlling for bank-level profitability (ROA, lagged ROA), capital structure (`leverage`), valuation (`Book.to.Market`), solvency (`Risk_Z_score`), and credit quality (`provision_ratio`). This confirms that investors priced in substantial compliance cost relief for regional institutions positioned directly below Dodd-Frank's \$50 billion enhanced prudential standards threshold.
+2.  Executive Rhetoric vs. Statutory Legislative Relief: By separating pure Trump executive and Treasury announcements from congressional and CFPB legislative actions (excluding the concurrent June 12, 2017 overlap), we uncover a distinct two-channel market response. Executive speeches and orders generated a broad, sector-wide rally of +0.60% to +0.66% (p \< 0.05) across all banks, along with a significant unadjusted interaction premium of +0.92% (p \< 0.05) for \$10B–\$50B banks. However, once common daily macroeconomic shocks are absorbed via event-date fixed effects, the differential executive interaction attenuates to +0.88% and becomes statistically indistinguishable from zero (SE = 0.0079), whereas legislative days continue to deliver a significant +0.65% (p \< 0.05) targeted gain for \$10B–\$50B institutions. This demonstrates that while executive signaling lifted overall banking sector sentiment, durable tier-specific valuation gains required concrete statutory action.
+
+Together, these findings advance earlier studies on Dodd-Frank's compliance burden by showing that equity markets differentiate between broad deregulatory rhetoric and binding legislative threshold adjustments.
+
+**Further Research**
+
+To determine if Trump-specific events have a higher $CAR_{3\text{day}}$, we first remove 12 June 2017 since an event occurred in both our executive and legislative event groups—specifically, the Treasury Department's deregulatory press release coincided with the Senate introduction of the Financial CHOICE Act (H.R. 10), preventing us from isolating the market reaction to either channel independently. Partitioning the remaining 24 dates into four pure executive/Treasury announcements and 20 congressional/CFPB legislative milestones reveals a nuanced two-channel dynamic for banks in the \$10B–\$50B asset tier. Without event-date fixed effects, Trump-specific announcements generate a broad, statistically significant sector-wide rally of +0.60% (p = 0.012) alongside a significant interaction premium of +0.92% (p \< 0.05) for \$10B–\$50B institutions. However, once common daily macroeconomic shocks are absorbed via event-date fixed effects, the differential executive interaction attenuates to +0.88% and becomes statistically indistinguishable from zero (SE = 0.0079), whereas legislative events continue to yield a statistically significant +0.65% (p \< 0.05) targeted gain.
+
+\newpage
+
+## 7 Appendix
+
+```{r table-1, echo=FALSE, message=FALSE, warning=FALSE}
+library(knitr)
+library(kableExtra)
+
+table1 <- data.frame(
+  Date = c(
+    "12 Jul 2016", "09 Sep 2016", "13 Sep 2016", "20 Dec 2016",
+    "19 Apr 2017", "26 Apr 2017", "04 May 2017", "08 Jun 2017",
+    "12 Jun 2017"
+  ),
+  `Act/Event` = c(
+    "H.R.5983",
+    "H.R.5983",
+    "H.R.5983",
+    "H.R.5983",
+    "Financial Choice Act H.R.10",
+    "Financial Choice Act H.R.10",
+    "Financial Choice Act H.R.10",
+    "Financial Choice Act H.R.10",
+    "Financial Choice Act H.R.10"
+  ),
+  Description = c(
+    "Introduced in the House Financial Services Committee. The bill was the predecessor of the Financial Choice Act H.R.10 and proposed allowing banks to choose a 10% leverage ratio in exchange for exemption from risk-weighted capital ratios and enhanced prudential regulation under Title I of Dodd-Frank; repealing the Volcker Rule; and weakening the authority of the CFPB. Under Dodd-Frank rules, it was 5%. Banks holding twice as much equity capital gets regulatory relief.",
+    "Introduced in the House.",
+    "Passed the House Financial Services Committee by a vote of 30-26.",
+    "Amended by the House Financial Services Committee.",
+    "The Financial Choice Act H.R.10 was unveiled. H.R.10 was the successor to H.R.5983.",
+    "Introduced in the House.",
+    "Passed the House Financial Services Committee by a vote of 34-26.",
+    "Passed the House by a vote of 233-186.",
+    "Introduced in the Senate."
+  ),
+  check.names = FALSE
+)
+
+table2 <- data.frame(
+  Date = c(
+    "13 Nov 2017", "16 Nov 2017", "30 Jan 2018", "01 Mar 2018",
+    "06 Mar 2018", "12 Mar 2018", "19 Apr 2018", "22 May 2018"
+  ),
+  `Act/Event` = c(
+    "EGRRCP Act S.2155",
+    "EGRRCP Act S.2155",
+    "EGRRCP Act S.2155",
+    "EGRRCP Act S.2155",
+    "EGRRCP Act S.2155",
+    "EGRRCP Act S.2155",
+    "EGRRCP Act S.2155",
+    "EGRRCP Act S.2155"
+  ),
+  Description = c(
+    "The turning point where deregulation moved from partisan House proposals (H.R. 10) to a realistic bipartisan Senate bill (S.2155) that directly targeted compliance costs for banks below $250 billion. The Senate Banking Committee announced that a deal had been reached regarding regulatory relief. The EGRRCP Act was the Senate's response to H.R.10. It subjected fewer than 10 large banks to stricter federal oversight, exempted banks with less than $250 billion in assets from enhanced prudential regulation under Title I of Dodd-Frank, and provided relief from mortgage underwriting rules for small banks with less than $10 billion in assets.",
+    "Introduced in the Senate.",
+    "Hearing in Congress.",
+    "Hearing in Congress.",
+    "Vote on amendment.",
+    "Vote on amendment.",
+    "Hearing in the Committee on Banking, Housing, and Urban Affairs.",
+    "Passed the House by a vote of 258-159."
+  ),
+  check.names = FALSE
+)
+
+
+table3 <- data.frame(
+  Date = c(
+    "14 Feb 2017", "25 Jul 2017", "25 Oct 2017", "15 Nov 2017"
+  ),
+  `Act/Event` = c(
+    "H.R.1031",
+    "H.J.Res.111",
+    "H.J.Res.111",
+    "Richard Cordray resigns as head of CFPB"
+  ),
+  Description = c(
+    "Introduced in the House. Proposed eliminating the CFPB by repealing Title X of Dodd-Frank, which authorized the creation of the CFPB.",
+    "Passed the House by a vote of 231-190. Repealed the CFPB's Arbitration Rule, which could have eased the way for consumers to sue banks collectively, even when contracts prohibited class-action lawsuits.",
+    "Passed the Senate by a vote of 51-50 and passed Congress.",
+    "A major deregulatory catalyst because it allowed the Trump administration to immediately replace an aggressive consumer-finance enforcer with a leadership team focused on scaling back oversight."
+  ),
+  check.names = FALSE
+)
+
+table4 <- data.frame(
+  Date = c(
+    "10 Nov 2016", "26 Jan 2017", "03 Feb 2017", "12 Jun 2017",
+    "06 Oct 2017"
+  ),
+  `Act/Event` = c(
+    "Presidential speech",
+    "Presidential speech",
+    "Trump signs executive order to review Dodd-Frank",
+    "Treasury press release",
+    "Treasury press release"
+  ),
+  Description = c(
+    "Trump addressed financial deregulation and vowed to dismantle Dodd-Frank. He considered Jeb Hensarling, chairman of the House Financial Services Committee, as Treasury Secretary.",
+    "Trump and Pence announced dismantling Dodd-Frank as a top legislative priority.",
+    "The executive order directed the Treasury Secretary to review Dodd-Frank, likely including the CFPB. The order mirrored the Financial Choice Act.",
+    "Update press report from executive order signed 03 Feb 2017 proposed weakening the CFPB, decreasing regulatory scrutiny of small community banks, and exempting them from the Volcker Rule.",
+    "The report was a follow-up to the Treasury report released on 12 June 2017."
+  ),
+  check.names = FALSE
+)
+
+render_event_table <- function(tbl, caption_text, label_name) {
+  kable(
+    tbl,
+    format = "latex",
+    booktabs = TRUE,
+    longtable = TRUE,
+    caption = caption_text,
+    label = label_name,
+    escape = TRUE
+  ) %>%
+    kable_styling(
+      latex_options = c("striped", "repeat_header"),
+      position = "left",
+      font_size = 12
+    ) %>%
+    column_spec(1, width = "2.2cm") %>%
+    column_spec(2, width = "3.8cm") %>%
+    column_spec(3, width = "9.5cm")
+}
+
+render_event_table(table1, "Events related to the Financial Choice Act (FCA)", "fca-events")
+render_event_table(table2, "Events related to the EGRRCP Act", "egrrcp-events")
+render_event_table(table3, "Events related to the Consumer Financial Protection Bureau", "cfpb-events")
+render_event_table(table4, "Presidential speeches, executive orders, and Treasury press reports", "exec-events")
+
+```
+
+### Downloaded data
+
+### Variable descriptions
+
+| Variable | Description | Source |
+|:-----------------|:--------------------------------|:--------------------|
+| `id_rssd` | Permanent regulatory identifier for the bank or banking institution. | New York Fed Call Reports |
+| `date` | Bank reporting date for the Call Report observation. | New York Fed Call Reports |
+| `nm_lgl` | Legal name of the bank used to match Call Report banks with Yahoo Finance companies. | New York Fed Call Reports |
+| `assets` | Total book assets of the bank. Used in the market-leverage, ROA, and Z-score calculations. | New York Fed Call Reports |
+| `equity` | Total book equity of the bank. Used as book equity in the market-leverage and Z-score calculations. | New York Fed Call Reports |
+| `comm_stock` | Common stock component of bank equity. Used when constructing book common equity. | New York Fed Call Reports |
+| `surplus` | Paid-in surplus or additional contributed capital. Used when constructing book common equity. | New York Fed Call Reports |
+| `retain_earn` | Retained earnings. Used when constructing book common equity. | New York Fed Call Reports |
+| `pref_stock` | Preferred stock. Used to distinguish preferred equity from common equity, if applicable. | New York Fed Call Reports |
+| `minorint` | Minority interest in consolidated subsidiaries. Used to distinguish total equity from common equity, if applicable. | New York Fed Call Reports |
+| `ln_tot` | Total loans outstanding. Used in the loan-loss provision ratio. | New York Fed Call Reports |
+| `ytdllprov` | Year-to-date provision for loan losses. Used in the loan-loss provision ratio. | New York Fed Call Reports |
+| `ytdnetinc` | Year-to-date net income. Used in the ROA and Z-score calculations. | New York Fed Call Reports |
+| `cash` | Cash and balances due from depository institutions. Retained as a descriptive balance-sheet variable. | New York Fed Call Reports |
+| `securities` | Securities held by the bank. Retained as a descriptive balance-sheet variable. | New York Fed Call Reports |
+| `deposits` | Total deposits held by the bank. Retained as a descriptive balance-sheet variable. | New York Fed Call Reports |
+| `ticker` | Yahoo Finance ticker associated with the bank or bank holding company. | Yahoo Finance |
+| `Adj Close` | Daily adjusted closing stock price, adjusted for splits and dividends. Used to calculate stock returns and market equity. | Yahoo Finance |
+| `Volume` | Number of shares traded during the trading day. | Yahoo Finance |
+| `shares` | Number of shares outstanding. Used to calculate market equity. | Yahoo Finance |
+
+\newpage
+
+#### Key Findings and Group Comparison of 25 Pooled Events
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+etable(
+  pooled_model_10_50,
+  pooled_model_10_50_twocluster,
+  pooled_model_50_250,
+  pooled_model_50_250_twocluster,
+  headers = c(
+    "Bank Cluster",
+    "Two-Way Cluster",
+    "Bank Cluster",
+    "Two-Way Cluster"
+  ),
+  se.below = TRUE,
+  fontsize = "small",
+  arraystretch = 0.85,
+  dict = c(
+    "CAR_3day" = "3-Day CAR",
+    "Treatment_10_50TRUE" = "Treatment (10B-50B USD)",
+    "Treatment_50_250TRUE" = "Treatment (50B-250B USD)",
+    "Book.to.Market" = "Book-to-Market",
+    "leverage" = "Leverage",
+    "outstanding.loans" = "Outstanding Loans",
+    "provision_ratio" = "Provision Ratio",
+    "lagged_ROA" = "Lagged ROA",
+    "Risk_Z_score" = "Risk Z-Score",
+    "event_date" = "Event Date"
+  ),
+  fitstat = ~ n + r2 + wr2,
+  tex = TRUE
+)
+```
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+# Define pure Trump executive/Treasury dates (4 clean dates) and the overlapping date
+pure_trump_dates <- as.Date(c(
+  "2016-11-10", # Presidential speech
+  "2017-01-26", # Presidential speech
+  "2017-02-03", # Executive order to review Dodd-Frank
+  "2017-10-06"  # Treasury follow-up press release
+))
+
+overlap_date <- as.Date("2017-06-12") # Concurrent Treasury release & H.R. 10 Senate intro
+
+# Add trump_event indicator and drop the confounded date from both panels
+split_10_50_panel <- analysis_10_50_panel %>%
+  filter(event_date != overlap_date) %>%
+  mutate(trump_event = ifelse(event_date %in% pure_trump_dates, 1, 0))
+
+split_50_250_panel <- analysis_50_250_panel %>%
+  filter(event_date != overlap_date) %>%
+  mutate(trump_event = ifelse(event_date %in% pure_trump_dates, 1, 0))
+
+# Trump Executive/Treasury Events (4 dates) - 10B to 50B
+model_10_50_trump <- feols(
+  CAR_3day ~
+    Treatment_10_50 +
+    Book.to.Market +
+    leverage +
+    outstanding.loans +
+    provision_ratio +
+    ROA +
+    lagged_ROA +
+    Risk_Z_score
+  | event_date,
+  data = filter(split_10_50_panel, trump_event == 1),
+  cluster = ~id_rssd + event_date
+)
+```
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+# Legislative / CFPB Events (20 dates) - 10B to 50B
+model_10_50_legis <- feols(
+  CAR_3day ~
+    Treatment_10_50 +
+    Book.to.Market +
+    leverage +
+    outstanding.loans +
+    provision_ratio +
+    ROA +
+    lagged_ROA +
+    Risk_Z_score
+  | event_date,
+  data = filter(split_10_50_panel, trump_event == 0),
+  cluster = ~id_rssd + event_date
+)
+```
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+# Formal Interaction Test (tests whether Trump vs. Legislative difference is statistically significant)
+model_10_50_interact <- feols(
+  CAR_3day ~
+    Treatment_10_50 * trump_event +
+    Book.to.Market +
+    leverage +
+    outstanding.loans +
+    provision_ratio +
+    ROA +
+    lagged_ROA +
+    Risk_Z_score
+  | event_date,
+  data = split_10_50_panel,
+  cluster = ~id_rssd + event_date
+)
+```
+
+\newpage
+
+#### Trump vs. Legislative Events: Bank Returns (\$10B--\$50B Treatment)
+\hfill
+
+**Split-Sample, Control Variables Unconstrained**
+
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+etable(
+  model_10_50_trump,
+  model_10_50_legis,
+  model_10_50_interact,
+  headers = c("Trump (4)", "Legislative (20)", "Interaction"),
+  se.below = TRUE,
+  fontsize = "small",
+  arraystretch = 0.85,
+  dict = c(
+    "CAR_3day" = "3-Day CAR",
+    "Treatment_10_50TRUE" = "Treatment (10B-50B USD)",
+    "trump_event" = "Trump Event",
+    "Treatment_10_50TRUE:trump_event" = "\\shortstack[l]{Treatment (10B-50B USD)\\\\x Trump Event}",
+    "Book.to.Market" = "Book-to-Market",
+    "leverage" = "Leverage",
+    "outstanding.loans" = "Outstanding Loans",
+    "provision_ratio" = "Provision Ratio",
+    "lagged_ROA" = "Lagged ROA",
+    "Risk_Z_score" = "Risk Z-Score",
+    "event_date" = "Event Date"
+  ),
+  fitstat = ~ n + r2 + wr2,
+  tex = TRUE
+)
+```
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+# Drop event_date FEs so standalone trump_event is estimated
+model_10_50_noFE <- feols(
+  CAR_3day ~
+    Treatment_10_50 * trump_event +
+    Book.to.Market +
+    leverage +
+    outstanding.loans +
+    provision_ratio +
+    ROA +
+    lagged_ROA +
+    Risk_Z_score,
+  data = split_10_50_panel,
+  cluster = ~id_rssd
+)
+```
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+# Additive + Interaction without event_date FEs, plus Event-Date FE interaction
+mod1_noFE_add <- feols(
+  CAR_3day ~ Treatment_10_50 + trump_event + Book.to.Market + leverage +
+    outstanding.loans + provision_ratio +
+    ROA + lagged_ROA + Risk_Z_score,
+  data = split_10_50_panel,
+  cluster = ~id_rssd
+)
+```
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+mod2_noFE_int <- feols(
+  CAR_3day ~ Treatment_10_50 * trump_event + Book.to.Market + leverage +
+    outstanding.loans + provision_ratio +
+    ROA + lagged_ROA + Risk_Z_score,
+  data = split_10_50_panel,
+  cluster = ~id_rssd
+)
+```
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+mod3_FE_int <- feols(
+  CAR_3day ~ Treatment_10_50 * trump_event + Book.to.Market + leverage +
+    outstanding.loans + provision_ratio +
+    ROA + lagged_ROA + Risk_Z_score | event_date,
+  data = split_10_50_panel,
+  cluster = ~id_rssd + event_date
+)
+```
+
+\newpage
+#### Full pooled sample, Control Variables Constrained
+
+```{r, echo=FALSE, results='asis', message=FALSE, warning=FALSE}
+etable(
+  mod1_noFE_add, mod2_noFE_int, mod3_FE_int,
+  headers = c("Pooled (No FE)", "Interaction (No FE)", "Interaction (Event FE)"),
+  se.below = TRUE,
+  fontsize = "small",     # Options: "small", "footnotesize", or "scriptsize"
+  arraystretch = 0.85,    # Compresses row height slightly so Fixed Effects fit on page 1
+  dict = c(
+    "CAR_3day" = "3-Day CAR",
+    "Treatment_10_50TRUE" = "Treatment (10B-50B USD)",
+    "trump_event" = "Trump Event",
+    "Treatment_10_50TRUE:trump_event" = "\\shortstack[l]{Treatment (10B-50B USD)\\\\x Trump Event}",
+    "Book.to.Market" = "Book-to-Market",
+    "leverage" = "Leverage",
+    "outstanding.loans" = "Outstanding Loans",
+    "provision_ratio" = "Provision Ratio",
+    "lagged_ROA" = "Lagged ROA",
+    "Risk_Z_score" = "Risk Z-Score",
+    "event_date" = "Event Date"
+  ),
+  fitstat = ~ n + r2 + wr2,
+  tex = TRUE
+)
+
+```
+
+## 8 References
+
+\noindent \hangindent=2em \hangafter=1 Bayazitova, D. and Shivdasani, A. (2012) “Assessing TARP.” *The Review of Financial Studies*, 25, 377–407.
+
+\noindent \hangindent=2em \hangafter=1 Bouwman, C. H. S., Hu, S., and Johnson, S. A. (2018) “Differential Bank Behaviors around the Dodd–Frank Act Size Thresholds.” *Journal of Financial Intermediation*, 34, 47–57.
+
+\noindent \hangindent=2em \hangafter=1 Cameron, A. C., Gelbach, J. B., and Miller, D. L. (2011) “Robust Inference with Multiway Clustering.” *Journal of Business & Economic Statistics*, 29, 238–49.
+
+\noindent \hangindent=2em \hangafter=1 Erkens, M. H. R. and Gan, Y. (2022) “Rolling Back Dodd-Frank: Investors’ and Banks’ Responses to Financial Market Deregulation.” Working Paper, Erasmus School of Economics (SSRN Abstract No. 4125990).
+
+\noindent \hangindent=2em \hangafter=1 Hogan, T. L. and Burns, S. (2019) “Has Dodd–Frank Affected Bank Expenses?” *Journal of Regulatory Economics*, 55, 214–36.
+
+\noindent \hangindent=2em \hangafter=1 LaCapra, L. T. (2014) “Banks Are Not Getting Much Use Out of U.S. Stress Tests.” *Reuters*, June 11, 2014.
+
+\noindent \hangindent=2em \hangafter=1 Morgan, D. P., Peristiani, S., and Savino, V. (2014) “The Information Value of the Stress Test.” *Journal of Money, Credit and Banking*, 46, 1479–500.
+
+\noindent \hangindent=2em \hangafter=1 Richardson, M. P., Schoenholtz, K. L., and White, L. J. (2018) “Deregulating Wall Street.” *Annual Review of Financial Economics*, 10, 199–217.
+
+\noindent \hangindent=2em \hangafter=1 Sterngold, B. J. (2015) “Fed Broadens Scope of Stress Tests.” *The Wall Street Journal*, March 9, 2015.
+
+\noindent \hangindent=2em \hangafter=1 Tracy, B. R. and Turner, M. (2015) “Foreign Banks Brace for Fed Stress Tests.” *The Wall Street Journal*, March 2, 2015.
